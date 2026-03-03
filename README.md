@@ -1,3 +1,5 @@
+Ссылка на сайт: https://arsulken.github.io/FRONTEND-AND-BACKEND-PRACTICE_1/
+
 # Практическая работа №1 — CSS-препроцессоры
 
 **Дисциплина:** Фронтенд и бэкенд разработка  
