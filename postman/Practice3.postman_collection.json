@@ -1,0 +1,300 @@
+{
+  "info": {
+    "name": "Practice 3 — JSON + External APIs",
+    "_postman_id": "b6f3a4d0-0000-0000-0000-000000000000",
+    "description": "Коллекция для Практического занятия 3: внутреннее API + внешние API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Local API (users)",
+      "item": [
+        {
+          "name": "GET users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET user by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST create user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Алексей\",\n  \"age\": 21\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "External APIs (direct)",
+      "item": [
+        {
+          "name": "OpenWeatherMap — Moscow",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.openweathermap.org/data/2.5/weather?q=Moscow&appid={{openWeatherKey}}&units=metric&lang=ru",
+              "protocol": "https",
+              "host": [
+                "api",
+                "openweathermap",
+                "org"
+              ],
+              "path": [
+                "data",
+                "2.5",
+                "weather"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Moscow"
+                },
+                {
+                  "key": "appid",
+                  "value": "{{openWeatherKey}}"
+                },
+                {
+                  "key": "units",
+                  "value": "metric"
+                },
+                {
+                  "key": "lang",
+                  "value": "ru"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OpenWeatherMap — Berlin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.openweathermap.org/data/2.5/weather?q=Berlin&appid={{openWeatherKey}}&units=metric&lang=ru",
+              "protocol": "https",
+              "host": [
+                "api",
+                "openweathermap",
+                "org"
+              ],
+              "path": [
+                "data",
+                "2.5",
+                "weather"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Berlin"
+                },
+                {
+                  "key": "appid",
+                  "value": "{{openWeatherKey}}"
+                },
+                {
+                  "key": "units",
+                  "value": "metric"
+                },
+                {
+                  "key": "lang",
+                  "value": "ru"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OpenWeatherMap — Tokyo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.openweathermap.org/data/2.5/weather?q=Tokyo&appid={{openWeatherKey}}&units=metric&lang=ru",
+              "protocol": "https",
+              "host": [
+                "api",
+                "openweathermap",
+                "org"
+              ],
+              "path": [
+                "data",
+                "2.5",
+                "weather"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Tokyo"
+                },
+                {
+                  "key": "appid",
+                  "value": "{{openWeatherKey}}"
+                },
+                {
+                  "key": "units",
+                  "value": "metric"
+                },
+                {
+                  "key": "lang",
+                  "value": "ru"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ExchangeRate-API — latest/USD",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://v6.exchangerate-api.com/v6/{{exchangeRateKey}}/latest/USD",
+              "protocol": "https",
+              "host": [
+                "v6",
+                "exchangerate-api",
+                "com"
+              ],
+              "path": [
+                "v6",
+                "{{exchangeRateKey}}",
+                "latest",
+                "USD"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ExchangeRate-API — latest/EUR",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://v6.exchangerate-api.com/v6/{{exchangeRateKey}}/latest/EUR",
+              "protocol": "https",
+              "host": [
+                "v6",
+                "exchangerate-api",
+                "com"
+              ],
+              "path": [
+                "v6",
+                "{{exchangeRateKey}}",
+                "latest",
+                "EUR"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "External APIs (via local proxy, optional)",
+      "item": [
+        {
+          "name": "Proxy weather (city=Moscow)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/external/weather?city=Moscow",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "external",
+                "weather"
+              ],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "Moscow"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Proxy rates (base=USD)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/external/rates?base=USD",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "external",
+                "rates"
+              ],
+              "query": [
+                {
+                  "key": "base",
+                  "value": "USD"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
